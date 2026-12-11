@@ -237,3 +237,24 @@ header p {
     font-size: 12px;
     cursor: pointer;
     }
+/* Mobile Responsive Tables */
+.message.ai .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    margin: 10px 0;
+}
+
+.message.ai .table-wrap table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: collapse;
+}
+
+.message.ai .table-wrap th,
+.message.ai .table-wrap td {
+    white-space: nowrap;
+    padding: 10px;
+}
