@@ -38,6 +38,13 @@ async function askAI() {
         const data = await response.json();
 
         aiMessage.innerHTML= marked.parse(data.answer);
+        aiMessage.querySelectorAll("table").forEach((table) => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "table-wrap";
+
+    table.parentNode.insertBefore(wrapper, table);
+    wrapper.appendChild(table);
+});
         aiMessage.querySelectorAll("pre").forEach((pre) => {
     const button = document.createElement("button");
 
