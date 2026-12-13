@@ -280,3 +280,64 @@ header p {
 #micBtn:hover {
     background: #d2e3fc;
 }
+.input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: white;
+    border-top: 1px solid #eee;
+}
+
+.message-input-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 28px;
+    padding: 8px 12px;
+    min-width: 0;
+}
+
+.message-input-box textarea {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    resize: none;
+    background: transparent;
+    font-size: 16px;
+    padding: 8px 4px;
+    max-height: 120px;
+}
+
+#voiceLanguage {
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    width: 48px;
+    padding: 4px 0;
+}
+
+#micBtn {
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    padding: 6px;
+    cursor: pointer;
+    min-width: 38px;
+}
+
+.send-btn {
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: #536dfe;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
