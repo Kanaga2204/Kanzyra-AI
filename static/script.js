@@ -19,7 +19,7 @@ async function askAI() {
     // Loading message
     const aiMessage = document.createElement("div");
     aiMessage.className = "message ai";
-    aiMessage.innerText = "🤔 Kanzyra is thinking...";
+    aiMessage.innerText = "Kanzyra is thinking...", "searching";
     chat.appendChild(aiMessage);
 
     chat.scrollTop = chat.scrollHeight;
@@ -115,7 +115,7 @@ recognition.lang = deviceLanguage.toLowerCase().startsWith("ta")
     recognition.interimResults = true;
 
     isListening = true;
-    micBtn.innerText = "🔴";
+    micBtn.innerText = "";
 
     recognition.onresult = function(event) {
         let transcript = "";
