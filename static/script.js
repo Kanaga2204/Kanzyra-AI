@@ -133,7 +133,6 @@ recognition.lang = deviceLanguage.toLowerCase().startsWith("ta")
 
     recognition.onend = function() {
         isListening = false;
-        micBtn.innerText = "🎤";
     };
 
     recognition.start();
