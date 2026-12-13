@@ -85,3 +85,52 @@ document.getElementById("question").addEventListener("keydown", function(event) 
         askAI();
     }
 });
+let recognition;
+let isListening = false;
+
+function startVoiceInput() {
+    const micBtn = document.getElementById("micBtn");
+    const questionBox = document.getElementById("question");
+
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("Voice input is not supported in this browser. Please use Chrome.");
+        return;
+    }
+
+    if (isListening) {
+        recognition.stop();
+        return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = true;
+
+    isListening = true;
+    micBtn.innerText = "🔴";
+
+    recognition.onresult = function(event) {
+        let transcript = "";
+
+        for (let i = 0; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+        }
+
+        questionBox.value = transcript;
+    };
+
+    recognition.onerror = function(event) {
+        console.log("Voice error:", event.error);
+    };
+
+    recognition.onend = function() {
+        isListening = false;
+        micBtn.innerText = "🎤";
+    };
+
+    recognition.start();
+            }
