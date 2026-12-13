@@ -106,7 +106,8 @@ function startVoiceInput() {
     }
 
     recognition = new SpeechRecognition();
-    recognition.lang = "en-IN";
+    const voiceLanguage = document.getElementById("voiceLanguage");
+    recognition.lang = voiceLanguage ? voiceLanguage.value : "en-IN";
     recognition.continuous = false;
     recognition.interimResults = true;
 
