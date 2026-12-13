@@ -19,15 +19,9 @@
     <div id="chat"></div>
 
     <div class="input-area">
-
-        <textarea
-            id="question"
-            placeholder="Message Kanzyra..."
-            rows="1">
-        </textarea>
-
-        <button onclick="askAI()">➤</button>
-
+    <button id="micBtn" onclick="startVoiceInput()" title="Voice Input">🎤</button>
+    <textarea id="question" placeholder="Message Kanzyra..." rows="1"></textarea>
+    <button onclick="askAI()">➤</button>
     </div>
 
     <button class="clear-btn" onclick="clearChat()">
