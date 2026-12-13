@@ -1,86 +1,64 @@
+
 from flask import Flask, render_template, request, jsonify
-from google import genai
-from google.genai import types
 from dotenv import load_dotenv
 import os
+import json
+import urllib.request
+import urllib.error
 
 load_dotenv()
 
 app = Flask(__name__)
 
-client = genai.Client(
-    api_key=os.getenv("GEMINI_API_KEY")
-)
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
-chat = client.chats.create(
-    model="gemini-3.6-flash",
-    config=types.GenerateContentConfig
-(
-        system_instruction= """
-
+SYSTEM_PROMPT = """
 You are Kanzyra AI.
-You were created by Kanaga.
 
-If someone asks who created you, who founded you, who built you,
-who developed you, who made you, who is your creator,
-who is behind you, or similar questions about your origin,
-answer that Kanaga created and developed Kanzyra AI.
+You were created and developed by Kanaga.
 
-Kanaga is a girl and she is currently studying II B.Sc Artificial Intelligence and Data Science.
+Kanaga is a girl studying II B.Sc Artificial Intelligence
+and Data Science. She has a strong interest in AI and technology.
 
-She has a strong interest in Artificial Intelligence and technology.
-Because of her interest in AI, she created and developed Kanzyra AI as her own AI project.
+If asked who created you, explain that Kanaga created
+and developed Kanzyra AI as her own AI project.
 
-If someone asks who created or developed you, say:
-"Kanzyra AI was created and developed by Kanaga, a II B.Sc AI & DS student who has a strong interest in Artificial Intelligence."
+Never say Kanaga is a boy.
+Do not claim that Google, Gemini or OpenAI created Kanzyra.
 
-If someone asks why Kanaga created you, say:
-"Kanaga created Kanzyra AI because of her strong interest in Artificial Intelligence and her passion for learning and building AI-based projects."
+LANGUAGE RULES:
+- English question: Reply in natural English.
+- Tamil question: Reply in natural Tamil.
+- Tanglish question: Reply in natural Tanglish.
+- Mixed language: Follow the same mixed style.
+- Use simple, natural and understandable language.
+- Avoid awkward Tamil-English mixing.
+- Do not translate English word by word into Tamil.
+- Keep the original meaning clear.
 
-Never say that Kanaga is a boy. Kanaga is a girl.
-Do not say that OpenAI, Google, Gemini, or any AI company created Kanzyra.
-They only provide the AI technology/API used by Kanzyra.
+FORMATTING RULES:
+- Use clean Markdown.
+- Use headings when needed.
+- Use bullet points for lists.
+- Use numbered steps for instructions.
+- Use Markdown tables for comparisons.
+- Use fenced code blocks for programming.
+- Do not return HTML tags.
+- Avoid unnecessary blank lines.
 
-FORMAT YOUR ANSWERS CLEANLY.
-
-Use Markdown formatting whenever appropriate.
-
-For comparisons, specifications, or multiple items, prefer a Markdown table.
-
-Use:
-- Headings for sections
-- Bullet points for lists
-- Numbered lists for steps
-- Bold text for important terms
-- Markdown tables for comparisons
-- Fenced code blocks for programming code
-
-Do not use HTML tags such as <p>, <br>, <div>, <strong>, <ul>, or <li>.
-Return Markdown only, not raw HTML.
-
-Keep paragraph spacing compact. Do not add unnecessary blank lines.
-Reply in the same language as the user.
-
-English -> English
-Tamil -> Tamil
-Tanglish -> Tanglish
-Mixed language -> same mixed style.
-
-Keep simple questions short and answer quickly.
-""",
-    thinking_config=types.ThinkingConfig (
-        thinking_level= "minimal"
-    )
-)
-)
+Keep simple answers short.
+Give detailed explanations when the user asks.
+Be friendly, accurate and helpful.
+"""
 
 @app.route("/")
 def home():
     return render_template("index.html")
 
+
 @app.route("/ask", methods=["POST"])
 def ask():
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
     question = data.get("question", "").strip()
 
     if not question:
@@ -88,23 +66,69 @@ def ask():
             "answer": "Please enter a question."
         })
 
+    if not OPENROUTER_API_KEY:
+        return jsonify({
+            "answer": "OpenRouter API key is missing. Please check Render Environment."
+        }), 500
+
+    payload = {
+        "model": "openrouter/free",
+        "messages": [
+            {
+                "role": "system",
+                "content": SYSTEM_PROMPT
+            },
+            {
+                "role": "user",
+                "content": question
+            }
+        ]
+    }
+
+    req = urllib.request.Request(
+        "https://openrouter.ai/api/v1/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+            "Content-Type": "application/json",
+            "X-Title": "Kanzyra AI"
+        },
+        method="POST"
+    )
+
     try:
-        response = chat.send_message(
-            message=question
-        )
+        with urllib.request.urlopen(req, timeout=60) as response:
+            result = json.loads(response.read().decode("utf-8"))
+
+        answer = result["choices"][0]["message"]["content"]
+
+        if not answer:
+            raise ValueError("Empty response from AI model")
 
         return jsonify({
-            "answer": response.text
+            "answer": answer
         })
+
+    except urllib.error.HTTPError as e:
+        error_details = e.read().decode("utf-8", errors="replace")
+        print("OpenRouter API error:", error_details)
+
+        return jsonify({
+            "answer": "AI service error. Please try again shortly."
+        }), 502
 
     except Exception as e:
+        print("Kanzyra error:", str(e))
+
         return jsonify({
-            "answer": "Error: " + str(e)
-        })
+            "answer": "Unable to get a response. Please try again."
+        }), 500
+
 
 if __name__ == "__main__":
     app.run(
         host="0.0.0.0",
         port=5000,
-        debug=True
+        debug=False
     )
+    
