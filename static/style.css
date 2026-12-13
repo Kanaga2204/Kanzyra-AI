@@ -356,3 +356,27 @@ header p {
     cursor: pointer;
     flex-shrink: 0;
 }
+#micBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    padding: 8px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #555;
+    cursor: pointer;
+}
+
+#micBtn svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+}
+
+#micBtn:hover {
+    background: #e5e5e5;
+}
