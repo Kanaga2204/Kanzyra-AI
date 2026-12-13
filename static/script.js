@@ -106,8 +106,11 @@ function startVoiceInput() {
     }
 
     recognition = new SpeechRecognition();
-    const voiceLanguage = document.getElementById("voiceLanguage");
-    recognition.lang = voiceLanguage ? voiceLanguage.value : "en-IN";
+    const deviceLanguage = navigator.language || "en-IN";
+
+recognition.lang = deviceLanguage.toLowerCase().startsWith("ta")
+    ? "ta-IN"
+    : "en-IN";
     recognition.continuous = false;
     recognition.interimResults = true;
 
