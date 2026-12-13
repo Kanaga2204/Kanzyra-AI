@@ -258,3 +258,25 @@ header p {
     white-space: nowrap;
     padding: 10px;
 }
+#micBtn {
+    min-width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: #e8f0fe;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#voiceLanguage {
+    height: 40px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 5px;
+    background: white;
+    font-size: 13px;
+}
+
+#micBtn:hover {
+    background: #d2e3fc;
+}
