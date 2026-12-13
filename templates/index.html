@@ -19,13 +19,22 @@
     <div id="chat"></div>
 
     <div class="input-area">
-    <select id="voiceLanguage" title="Voice Language">
-    <option value="en-IN">English</option>
-    <option value="ta-IN">தமிழ்</option>
-</select>
-<button id="micBtn" onclick="startVoiceInput()" title="Voice Input">🎤</button>
-    <textarea id="question" placeholder="Message Kanzyra..." rows="1"></textarea>
-    <button onclick="askAI()">➤</button>
+    <div class="message-input-box">
+        <textarea id="question"
+            placeholder="Message Kanzyra..."
+            rows="1"></textarea>
+
+        <select id="voiceLanguage" title="Voice Language">
+            <option value="en-IN">EN</option>
+            <option value="ta-IN">தமிழ்</option>
+        </select>
+
+        <button id="micBtn"
+            onclick="startVoiceInput()"
+            title="Voice Input">🎤</button>
+    </div>
+
+    <button class="send-btn" onclick="askAI()">➤</button>
     </div>
 
     <button class="clear-btn" onclick="clearChat()">
